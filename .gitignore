@@ -1,0 +1,19 @@
+# Byte-compiled Emacs Lisp
+*.elc
+
+# Package archives
+*.tar
+
+# Backup files
+*~
+\#*\#
+.\#*
+
+# Auto-save files
+.auto-save-list
+
+# Cask
+.cask/
+
+# ERT test artifacts
+ert-results.txt

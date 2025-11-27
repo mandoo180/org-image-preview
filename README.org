@@ -1,0 +1,84 @@
+#+TITLE: org-image-preview
+#+AUTHOR: Kyeong Soo Choi
+
+* Overview
+
+=org-image-preview= is an Emacs package that displays remote images inline in org-mode. This allows you to use URLs directly in org links and have them render as images.
+
+#+begin_example
+[[https://example.com/image.png]]
+#+end_example
+
+Images are automatically cached using Emacs's built-in URL caching mechanism, so subsequent visits load instantly from the cache.
+
+* Requirements
+
+- Emacs 25.1 or later
+- org-mode
+
+* Installation
+
+** Manual
+
+Download =org-image-preview.el= and add to your load path:
+
+#+begin_src emacs-lisp
+(add-to-list 'load-path "/path/to/org-image-preview")
+(require 'org-image-preview)
+#+end_src
+
+** use-package
+
+#+begin_src emacs-lisp
+(use-package org-image-preview
+  :load-path "/path/to/org-image-preview")
+#+end_src
+
+* Configuration
+
+To enable caching of remote images (recommended), set:
+
+#+begin_src emacs-lisp
+(setq org-display-remote-inline-images 'cache)
+#+end_src
+
+Other possible values:
+- =skip= - Do not display remote images
+- =download= - Download but do not cache
+- =cache= - Download and cache (recommended)
+
+* Usage
+
+Simply include HTTP/HTTPS image URLs in your org files using bracket link syntax:
+
+#+begin_example
+[[https://www.gnu.org/graphics/heckert_gnu.transp.small.png]]
+#+end_example
+
+Then toggle inline images with =C-c C-x C-v= (=org-toggle-inline-images=) or enable =org-startup-with-inline-images=.
+
+* Testing
+
+** Batch mode
+
+#+begin_src shell
+emacs --batch -l test-org-image-preview.el
+#+end_src
+
+** Interactive (eshell or M-:)
+
+#+begin_src emacs-lisp
+(load "/path/to/org-image-preview/test-org-image-preview.el")
+(test-org-image-preview-run-all)
+#+end_src
+
+* Compatibility
+
+This package supports:
+- Emacs 25.1+
+- org-mode < 9.8 (uses =:image-data-fun= link parameter)
+- org-mode >= 9.8 (uses =:preview= link parameter)
+
+* License
+
+MIT License
